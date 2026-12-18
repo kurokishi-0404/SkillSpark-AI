@@ -1,0 +1,112 @@
+flowchart TD
+    %% Color Palette Classes
+    classDef aiProc fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
+    classDef approved fill:#DCFCE7,stroke:#15803D,stroke-width:2px,color:#14532D
+    classDef decision fill:#FEF3C7,stroke:#B45309,stroke-width:2px,color:#78350F
+    classDef human fill:#F3E8FF,stroke:#7E22CE,stroke-width:2px,color:#581C87
+    classDef errCorr fill:#FEE2E2,stroke:#B91C1C,stroke-width:2px,color:#7F1D1D
+    classDef storage fill:#F3F4F6,stroke:#4B5563,stroke-width:2px,color:#1F2937
+
+    subgraph S1["STAGE 1 - APPROVED COURSE NOTES"]
+        S1_Start(["Start"]):::storage
+        S1_In[/"Receive Educational Notes"/]:::storage
+        S1_Val["Validate Source IDs and Format"]:::aiProc
+        S1_Dup{"Missing or Duplicate IDs?"}:::decision
+        S1_Rev[/"Human Checkpoint 1: Teacher Review"\]:::human
+        S1_Dec{"Notes Approved?"}:::decision
+        S1_Fix["Return Rejected Notes for Correction"]:::errCorr
+        S1_Store[("Approved Source Notes Store")]:::approved
+
+        S1_Start --> S1_In --> S1_Val --> S1_Dup
+        S1_Dup -->|Yes| S1_Fix
+        S1_Dup -->|No| S1_Rev --> S1_Dec
+        S1_Dec -->|No| S1_Fix --> S1_In
+        S1_Dec -->|Yes| S1_Store
+    end
+
+    subgraph S2["STAGE 2 - AI CONTENT GENERATION (Constraint: No Content Outside Provided Notes)"]
+        S2_Sum["P1: Generate Topic Summaries"]:::aiProc
+        S2_SumChk{"Summary Grounded in Notes?"}:::decision
+        S2_SumFix["Regenerate Summary"]:::errCorr
+        S2_Q["P2: Generate Practice Questions"]:::aiProc
+        S2_QChk{"Count, Relevance & Unique Valid?"}:::decision
+        S2_QFix["Regenerate Questions"]:::errCorr
+        S2_Ans["P3: Generate Model Answers"]:::aiProc
+        S2_Ref["Attach Source IDs"]:::aiProc
+        S2_Json{"Valid JSON & Required Fields?"}:::decision
+        S2_JsonFix["Repair JSON Schema"]:::errCorr
+
+        S2_Sum --> S2_SumChk
+        S2_SumChk -->|No| S2_SumFix --> S2_Sum
+        S2_SumChk -->|Yes| S2_Q --> S2_QChk
+        S2_QChk -->|No| S2_QFix --> S2_Q
+        S2_QChk -->|Yes| S2_Ans --> S2_Ref --> S2_Json
+        S2_Json -->|No| S2_JsonFix --> S2_Ans
+    end
+
+    subgraph S3["STAGE 3 - SOURCE VERIFICATION"]
+        S3_Raw[("Preserve Raw AI Answers")]:::storage
+        S3_Cmp["P4: Compare Answer vs Original Notes"]:::aiProc
+        S3_Ids["Verify Source IDs"]:::aiProc
+        S3_Calc["Verify Numerical & SQL Logic"]:::aiProc
+        S3_Hall["Detect Unsupported Claims"]:::aiProc
+        S3_Cls["Classify: Correct / Partly correct / Wrong / Unverifiable"]:::aiProc
+        S3_Audit[("Record Verdicts in Audit Spreadsheet")]:::storage
+        S3_Flag{"Flagged (Not Correct)?"}:::decision
+        S3_Retry{"Retries <= 2?"}:::decision
+        S3_Corr["P5: Route Flagged Answer for Correction"]:::errCorr
+        S3_ReVer["Re-verify Corrected Answer"]:::aiProc
+        S3_Esc[/"Human Checkpoint 2: Escalate Unresolved"\]:::human
+        S3_HumanOk{"Human Resolved?"}:::decision
+        S3_Excl["Exclude Unresolved or Unsupported"]:::errCorr
+
+        S3_Raw --> S3_Cmp --> S3_Ids --> S3_Calc --> S3_Hall --> S3_Cls
+        S3_Cls --> S3_Audit --> S3_Flag
+        S3_Flag -->|Yes| S3_Retry
+        S3_Retry -->|Yes| S3_Corr --> S3_ReVer --> S3_Cmp
+        S3_Retry -->|No| S3_Esc --> S3_HumanOk
+        S3_HumanOk -->|No| S3_Excl
+    end
+
+    subgraph S4["STAGE 4 - REVISION PACK"]
+        S4_Asm["P6: Assemble Verified Summaries & Qs"]:::aiProc
+        S4_Mod["Include Model Answers & Source IDs"]:::aiProc
+        S4_Disc["Add AI-Generated Content Disclosure"]:::aiProc
+        S4_Comp{"Final Completeness Valid?"}:::decision
+        S4_CompFix["Fix Missing Pack Fields"]:::errCorr
+        S4_Teach[/"Human Checkpoint 4: Mandatory Teacher Approval"\]:::human
+        S4_App{"Teacher Approved?"}:::decision
+        S4_Ret["Return Rejected Material to Relevant Stage"]:::errCorr
+        S4_Pub[/"Publish Approved Revision Pack"/]:::approved
+        S4_End(["End"]):::approved
+
+        S4_Asm --> S4_Mod --> S4_Disc --> S4_Comp
+        S4_Comp -->|No| S4_CompFix --> S4_Asm
+        S4_Comp -->|Yes| S4_Teach --> S4_App
+        S4_App -->|No| S4_Ret
+        S4_App -->|Yes| S4_Pub --> S4_End
+    end
+
+    %% Persistent Grounding Connections from Original Approved Notes
+    S1_Store --> S2_Sum
+    S1_Store -.->|"Original Notes Context"| S2_Q
+    S1_Store -.->|"Original Notes Context"| S2_Ans
+    S1_Store -.->|"Ground Truth Reference Notes"| S3_Cmp
+
+    %% Cross-Stage Transitions & Rejection Feedback Loops
+    S2_Json -->|Yes| S3_Raw
+    S3_Flag -->|"No (Correct)"| S4_Asm
+    S3_HumanOk -->|Yes| S4_Asm
+    S4_Ret -.->|"Route to Stage 2 or Stage 3"| S2_Sum
+    S4_Ret -.->|"Route for Re-verification"| S3_Cmp
+
+    subgraph LEGEND["LEGEND - SYMBOLS & COLOURS"]
+        L_Start(["Oval / Stadium: Start / End"]):::storage
+        L_IO[/"Parallelogram: Input / Output"/]:::storage
+        L_Proc["Rectangle: AI Process (Blue)"]:::aiProc
+        L_Dec{"Diamond: Decision (Amber)"}:::decision
+        L_Hum[/"Trapezoid: Human Review (Purple)"\]:::human
+        L_Store[("Cylinder: Storage / Audit (Grey)")]:::storage
+        L_Err["Red: Error / Correction Loop"]:::errCorr
+        L_App[/"Green: Approved Output"/]:::approved
+    end

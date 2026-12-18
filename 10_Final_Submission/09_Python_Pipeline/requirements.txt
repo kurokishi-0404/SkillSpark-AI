@@ -1,0 +1,8 @@
+# Standard-library tools (validate_response.py, record_run.py, extract_responses.py,
+# calculate_metrics.py, analyse_reliability.py, record_reliability.py) use Python >=3.10 stdlib + sqlite3.
+openpyxl>=3.1.2
+python-docx>=1.1.0
+python-pptx>=1.0.2
+matplotlib>=3.8.0
+Pillow>=10.0.0
+pypdf>=4.0.0

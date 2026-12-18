@@ -1,0 +1,354 @@
+{
+"notice": "Provisional AI output and self-verification; subject to independent human evaluation. Pending teacher review.",
+"mode": "TEST",
+"topics": [
+{
+"topic": "STATISTICS",
+"summary": [
+{
+"point": "Central tendency is measured by arithmetic mean = sum(x_i) / n, median (middle value of sorted data), and mode (value with highest frequency).",
+"source_ids": ["ST01", "ST02", "ST04", "ST05"]
+},
+{
+"point": "Weighted mean is sum(w_i * x_i) / sum(w_i) for sum(w_i) > 0, and frequency-table mean is sum(f_i * x_i) / sum(f_i) with n = sum(f_i).",
+"source_ids": ["ST06", "ST15"]
+},
+{
+"point": "Spread is measured by range = Maximum - Minimum, population variance sigma^2 = sum((x_i - mu)^2) / N, and population standard deviation sigma = sqrt(sigma^2) (which equals 0 iff all values are identical).",
+"source_ids": ["ST01", "ST03", "ST07", "ST08", "ST10"]
+},
+{
+"point": "Outliers strongly pull the arithmetic mean and increase range while leaving median and mode resistant; adding a constant c shifts mean and median by c without changing spread.",
+"source_ids": ["ST09", "ST10", "ST18", "ST20"]
+},
+{
+"point": "Adding a value v to n values with mean M yields a new mean of (n * M + v) / (n + 1), while removing v yields (n * M - v) / (n - 1).",
+"source_ids": ["ST19"]
+}
+],
+"items": [
+{
+"question_id": "Q01",
+"question": "What is the difference between how the median is determined for a sorted dataset with an odd number of values versus an even number of values?",
+"raw_answer": "When sorted in ascending order, a dataset with an odd number n of values has its median as the single middle value at position (n + 1) / 2, whereas a dataset with an even number n of values has its median as the average of the two middle values at positions n / 2 and (n / 2) + 1.",
+"source_ids": ["ST04"],
+"verdict": "Correct",
+"reason": "Accurately reflects ST04 rules for odd and even sorted datasets.",
+"corrected_answer": null
+},
+{
+"question_id": "Q02",
+"question": "Using Synthetic Dataset A ([12, 14, 14, 15, 16, 17, 17]), calculate the arithmetic mean, median, mode(s), and range.",
+"raw_answer": "For [12, 14, 14, 15, 16, 17, 17] (n = 7): Arithmetic mean = (12 + 14 + 14 + 15 + 16 + 17 + 17) / 7 = 105 / 7 = 15. Median (position (7 + 1) / 2 = 4) = 15. Modes (multimodal tie with frequency 2) = 14 and 17. Range = 17 - 12 = 5.",
+"source_ids": ["ST02", "ST03", "ST04", "ST05", "ST11"],
+"verdict": "Correct",
+"reason": "All calculations match ST02, ST03, ST04, ST05, and ST11.",
+"corrected_answer": null
+},
+{
+"question_id": "Q03",
+"question": "What are the sample variance and interquartile range (IQR) of Synthetic Dataset A ([12, 14, 14, 15, 16, 17, 17])?",
+"raw_answer": "Information not available in the provided notes.",
+"source_ids": [],
+"verdict": "Unverifiable",
+"reason": "The provided notes define population variance (ST07) and range (ST03) but do not cover sample variance or interquartile range (IQR).",
+"corrected_answer": "Information not available in the provided notes."
+},
+{
+"question_id": "Q04",
+"question": "A student claims that for Synthetic Dataset B ([20, 22, 24, 26, 28, 90]), including the value 90 leaves the arithmetic mean unchanged and makes 90 the mode because it is the largest value. Explain why both claims are incorrect using the notes.",
+"raw_answer": "First, 90 is a high outlier that strongly pulls the arithmetic mean upward above the median: without 90, the mean of [20, 22, 24, 26, 28] is 120 / 5 = 24, whereas with 90 it becomes (120 + 90) / 6 = 35. Second, the mode is the value with the highest frequency, not the largest value; since every value in Dataset B appears once (frequency 1), Dataset B has no mode.",
+"source_ids": ["ST02", "ST05", "ST09", "ST12", "ST18", "ST19"],
+"verdict": "Correct",
+"reason": "Correctly refutes both claims using mean, outlier, and mode rules from ST02, ST05, ST09, ST12, ST18, and ST19.",
+"corrected_answer": null
+},
+{
+"question_id": "Q05",
+"question": "Using Synthetic Dataset C ([2, 6, 8, 10, 14]), calculate the population mean, population variance, and population standard deviation, and state what the population standard deviation would become if 5 were added to every value in the dataset.",
+"raw_answer": "For [2, 6, 8, 10, 14] (N = 5): Population mean mu = (2 + 6 + 8 + 10 + 14) / 5 = 40 / 5 = 8. Squared deviations from 8 are (-6)^2 + (-2)^2 + 0^2 + 2^2 + 6^2 = 36 + 4 + 0 + 4 + 36 = 80. Population variance sigma^2 = 80 / 5 = 16. Population standard deviation sigma = sqrt(16) = 4. Adding a constant c = 5 to every value does not change the population standard deviation, so it remains 4.",
+"source_ids": ["ST02", "ST07", "ST08", "ST10", "ST13"],
+"verdict": "Correct",
+"reason": "Calculations and constant-shift invariance match ST02, ST07, ST08, ST10, and ST13.",
+"corrected_answer": null
+},
+{
+"question_id": "Q06",
+"question": "How are population variance and population standard deviation mathematically related, and under what exact condition does the population standard deviation equal 0?",
+"raw_answer": "Population standard deviation (sigma) is the non-negative square root of population variance (sigma^2), written sigma = sqrt(sigma^2). Population standard deviation equals 0 if and only if every value in the population is identical.",
+"source_ids": ["ST08", "ST10"],
+"verdict": "Correct",
+"reason": "Directly supported by ST08 and ST10.",
+"corrected_answer": null
+},
+{
+"question_id": "Q07",
+"question": "Using Synthetic Dataset E (Quizzes: weight 20% and score 80; Assignments: weight 30% and score 90; Final Project: weight 50% and score 70), compute the learner's weighted mean course score and compare it with the unweighted arithmetic mean of the three scores.",
+"raw_answer": "Weighted mean = (0.20 * 80 + 0.30 * 90 + 0.50 * 70) / (0.20 + 0.30 + 0.50) = (16 + 27 + 35) / 1.00 = 78. Unweighted arithmetic mean = (80 + 90 + 70) / 3 = 240 / 3 = 80. The weighted mean (78) is 2 points lower than the unweighted mean (80) because the lowest score (70) carries the largest weight (50%).",
+"source_ids": ["ST02", "ST06", "ST16"],
+"verdict": "Correct",
+"reason": "Weighted and unweighted mean calculations and comparison match ST02, ST06, and ST16.",
+"corrected_answer": null
+},
+{
+"question_id": "Q08",
+"question": "For Synthetic Dataset D (daily login counts: value 1 with frequency 2, value 2 with frequency 3, value 3 with frequency 4, value 4 with frequency 1), a learner claims the mode is 4 because 4 is the largest login count and that there are only 4 total observations because the table has 4 rows. Correct both errors and calculate the arithmetic mean of Synthetic Dataset D.",
+"raw_answer": "First, the mode is the value with the highest frequency, not the largest value; value 3 has the highest frequency (4), so the mode is 3. Second, the total number of observations in a frequency table is n = sum(f_i) = 2 + 3 + 4 + 1 = 10, not the number of rows. The arithmetic mean is sum(f_i * x_i) / sum(f_i) = (1*2 + 2*3 + 3*4 + 4*1) / 10 = (2 + 6 + 12 + 4) / 10 = 24 / 10 = 2.4.",
+"source_ids": ["ST05", "ST14", "ST15"],
+"verdict": "Correct",
+"reason": "Accurately corrects both errors and computes n = 10 and mean = 2.4 per ST05, ST14, and ST15.",
+"corrected_answer": null
+},
+{
+"question_id": "Q09",
+"question": "Using a 95% confidence interval and a z-score table, determine whether the mean of Synthetic Dataset A is statistically different from 14.",
+"raw_answer": "Information not available in the provided notes.",
+"source_ids": [],
+"verdict": "Unverifiable",
+"reason": "The provided notes do not include confidence intervals, z-score tables, or hypothesis testing.",
+"corrected_answer": "Information not available in the provided notes."
+},
+{
+"question_id": "Q10",
+"question": "Using Synthetic Dataset F (Group X: [48, 48, 52, 52] and Group Y: [42, 42, 58, 58]), calculate the mean, median, range, and population standard deviation of each group, explain why both groups share the same center yet differ in spread, and find the new mean of Group X if one additional score of 60 is added to Group X.",
+"raw_answer": "Group X ([48, 48, 52, 52]): mean = 200 / 4 = 50; median = (48 + 52) / 2 = 50; range = 52 - 48 = 4; population variance = ((-2)^2 + (-2)^2 + 2^2 + 2^2) / 4 = 16 / 4 = 4, so population standard deviation = sqrt(4) = 2. Group Y ([42, 42, 58, 58]): mean = 200 / 4 = 50; median = (42 + 58) / 2 = 50; range = 58 - 42 = 16; population variance = ((-8)^2 + (-8)^2 + 8^2 + 8^2) / 4 = 256 / 4 = 64, so population standard deviation = sqrt(64) = 8. Both groups are symmetric around 50 (so mean = median = 50), but Group Y values sit further from 50 (deviations of 8 vs. 2), giving larger range and standard deviation. Adding v = 60 to Group X (n = 4, M = 50) yields new mean = (4 * 50 + 60) / (4 + 1) = 260 / 5 = 52.",
+"source_ids": ["ST02", "ST03", "ST04", "ST07", "ST08", "ST17", "ST18", "ST19"],
+"verdict": "Correct",
+"reason": "All metrics, symmetry explanation, and updated mean follow ST02, ST03, ST04, ST07, ST08, ST17, ST18, and ST19.",
+"corrected_answer": null
+}
+]
+},
+{
+"topic": "SQL",
+"summary": [
+{
+"point": "SELECT specifies columns, FROM specifies the table, DISTINCT removes duplicates (treating all NULLs as one group), WHERE filters rows before grouping (using IS NULL / IS NOT NULL for NULLs), and ORDER BY sorts results (ASC default, DESC descending).",
+"source_ids": ["SQL01", "SQL02", "SQL03", "SQL04", "SQL10"]
+},
+{
+"point": "COUNT(*) counts all rows including NULLs, COUNT(column) counts non-NULL values, COUNT(DISTINCT column) counts unique non-NULL values, SUM(column) adds non-NULL values, and AVG(column) computes SUM(column) / COUNT(column) ignoring NULLs.",
+"source_ids": ["SQL05", "SQL06"]
+},
+{
+"point": "GROUP BY groups identical values (placing NULLs into one group), and logical query execution follows FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY, so HAVING filters groups using aggregates while WHERE cannot.",
+"source_ids": ["SQL07", "SQL08"]
+},
+{
+"point": "The Enrollments table contains 9 records (E001-E009) across Analytics, Databases, and Modeling tracks with 7 numeric scores and 2 NULL scores (E003, E007).",
+"source_ids": ["SQL09", "SQL11", "SQL12", "SQL13", "SQL14", "SQL15", "SQL16", "SQL17", "SQL18", "SQL19", "SQL20"]
+}
+],
+"items": [
+{
+"question_id": "Q11",
+"question": "In SQL, what is the difference between COUNT(*) and COUNT(column) when a column contains NULL values?",
+"raw_answer": "COUNT(*) counts every row in the table or group, including rows where the column contains NULL values, whereas COUNT(column) counts only the rows where that specified column is not NULL.",
+"source_ids": ["SQL05"],
+"verdict": "Correct",
+"reason": "Matches SQL05 exactly.",
+"corrected_answer": null
+},
+{
+"question_id": "Q12",
+"question": "Write and evaluate a SQL query using an INNER JOIN between the Enrollments table and a Courses table to display each course title alongside its average learner score.",
+"raw_answer": "Information not available in the provided notes.",
+"source_ids": [],
+"verdict": "Unverifiable",
+"reason": "The provided notes do not cover JOIN / INNER JOIN syntax and do not contain a Courses table.",
+"corrected_answer": "Information not available in the provided notes."
+},
+{
+"question_id": "Q13",
+"question": "Based on the Enrollments table, what exact values are returned by the query: SELECT COUNT(*), COUNT(Score), SUM(Score), AVG(Score) FROM Enrollments;",
+"raw_answer": "COUNT(*) = 9 (all 9 rows); COUNT(Score) = 7 (excludes NULL scores in E003 and E007); SUM(Score) = 80 + 90 + 70 + 85 + 85 + 60 + 90 = 560; AVG(Score) = 560 / 7 = 80.",
+"source_ids": ["SQL05", "SQL06", "SQL09", "SQL11", "SQL12", "SQL13", "SQL14", "SQL15", "SQL16", "SQL17", "SQL18", "SQL19"],
+"verdict": "Correct",
+"reason": "Accurately evaluates all four aggregates on the 9 Enrollments rows per SQL05, SQL06, and SQL09-SQL19.",
+"corrected_answer": null
+},
+{
+"question_id": "Q14",
+"question": "A student runs SELECT Enrollment_ID FROM Enrollments WHERE Score = NULL; expecting to retrieve E003 and E007, and also states that AVG(Score) across Enrollments equals 560 / 9 = 62.22 because NULL values are treated as 0. Explain why both statements are wrong, provide the corrected WHERE condition, and give the true AVG(Score).",
+"raw_answer": "First, in SQL, NULL represents an unknown value, so Score = NULL evaluates to unknown (never true) and returns no rows; the corrected condition is WHERE Score IS NULL. Second, AVG(Score) ignores NULL values rather than treating them as 0, computing SUM(Score) / COUNT(Score) = 560 / 7 = 80.",
+"source_ids": ["SQL03", "SQL05", "SQL06", "SQL11", "SQL12", "SQL13", "SQL14", "SQL15", "SQL16", "SQL17", "SQL18", "SQL19"],
+"verdict": "Correct",
+"reason": "Accurately corrects both SQL NULL rules and provides WHERE Score IS NULL and AVG(Score) = 80.",
+"corrected_answer": null
+},
+{
+"question_id": "Q15",
+"question": "Trace the query SELECT Track, COUNT(*) AS Total_Rows, COUNT(Score) AS Graded_Rows, AVG(Score) AS Avg_Score FROM Enrollments GROUP BY Track HAVING COUNT(Score) >= 2 AND AVG(Score) > 78 ORDER BY Avg_Score DESC; on the Enrollments table and list the exact output rows in order.",
+"raw_answer": "Grouping by Track gives: Analytics (Total_Rows = 4, Graded_Rows = 3, Avg_Score = (80 + 90 + 70) / 3 = 80); Databases (Total_Rows = 3, Graded_Rows = 2, Avg_Score = (85 + 85) / 2 = 85); Modeling (Total_Rows = 2, Graded_Rows = 2, Avg_Score = (60 + 90) / 2 = 75). HAVING COUNT(Score) >= 2 AND AVG(Score) > 78 excludes Modeling (Avg_Score 75). Sorting by Avg_Score DESC returns: (1) Databases, 3, 2, 85; (2) Analytics, 4, 3, 80.",
+"source_ids": ["SQL04", "SQL05", "SQL06", "SQL07", "SQL08", "SQL10", "SQL11", "SQL12", "SQL13", "SQL14", "SQL15", "SQL16", "SQL17", "SQL18", "SQL19"],
+"verdict": "Correct",
+"reason": "Group counts, averages, HAVING filtering, and DESC ordering match the Enrollments records and SQL rules.",
+"corrected_answer": null
+},
+{
+"question_id": "Q16",
+"question": "Explain the difference between the WHERE and HAVING clauses in SQL, including their positions in logical query execution order.",
+"raw_answer": "Logical query execution follows FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY. WHERE executes before GROUP BY to filter individual rows and cannot contain aggregate functions, whereas HAVING executes after GROUP BY to filter summary groups using aggregate conditions.",
+"source_ids": ["SQL03", "SQL08"],
+"verdict": "Correct",
+"reason": "Matches SQL03 and SQL08 execution order and filtering rules.",
+"corrected_answer": null
+},
+{
+"question_id": "Q17",
+"question": "Based on the Enrollments table, what exact result is returned by: SELECT DISTINCT Learner_Code FROM Enrollments WHERE Score >= 85 ORDER BY Learner_Code ASC;",
+"raw_answer": "Filtering Score >= 85 excludes NULLs and keeps E002 (LRN-102, 90), E005 (LRN-104, 85), E006 (LRN-102, 85), and E009 (LRN-104, 90). Removing duplicates with DISTINCT and sorting ascending with ORDER BY Learner_Code ASC returns: LRN-102, LRN-104.",
+"source_ids": ["SQL02", "SQL03", "SQL04", "SQL10", "SQL12", "SQL15", "SQL16", "SQL19"],
+"verdict": "Correct",
+"reason": "Correctly filters, deduplicates, and sorts Learner_Code values per SQL02, SQL03, SQL04, SQL10, and records.",
+"corrected_answer": null
+},
+{
+"question_id": "Q18",
+"question": "Using a SQL window function such as RANK() OVER (PARTITION BY Track ORDER BY Score DESC), find the top-ranked enrollment within each track in the Enrollments table.",
+"raw_answer": "Information not available in the provided notes.",
+"source_ids": [],
+"verdict": "Unverifiable",
+"reason": "SQL window functions (RANK(), OVER, PARTITION BY) are not covered in the provided notes.",
+"corrected_answer": "Information not available in the provided notes."
+},
+{
+"question_id": "Q19",
+"question": "A learner writes SELECT Track, AVG(Score) FROM Enrollments WHERE AVG(Score) >= 80 GROUP BY Track; expecting it to return tracks with an average score of at least 80. Explain why this query violates SQL rules, write the corrected query, and state its output on the Enrollments table.",
+"raw_answer": "In logical SQL execution (FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY), WHERE filters individual rows before GROUP BY and cannot contain aggregate functions like AVG(Score); group-level aggregate filters must be placed in HAVING after GROUP BY. Corrected query: SELECT Track, AVG(Score) FROM Enrollments GROUP BY Track HAVING AVG(Score) >= 80; Output on Enrollments: Analytics (80) and Databases (85), excluding Modeling (75).",
+"source_ids": ["SQL06", "SQL07", "SQL08", "SQL11", "SQL12", "SQL13", "SQL14", "SQL15", "SQL16", "SQL17", "SQL18", "SQL19", "SQL20"],
+"verdict": "Correct",
+"reason": "Accurately identifies the WHERE aggregate violation, provides the HAVING fix, and gives the exact Enrollments result.",
+"corrected_answer": null
+},
+{
+"question_id": "Q20",
+"question": "On the Enrollments table, compare how many rows SELECT DISTINCT Score FROM Enrollments; returns versus the value returned by SELECT COUNT(DISTINCT Score) FROM Enrollments; (explaining how DISTINCT and COUNT(DISTINCT column) treat duplicates and NULL), and list the exact Enrollment_ID values in order returned by SELECT Enrollment_ID FROM Enrollments WHERE Track = 'Analytics' AND Score IS NOT NULL ORDER BY Score DESC, Enrollment_ID ASC;",
+"raw_answer": "SELECT DISTINCT Score FROM Enrollments removes duplicates and treats all NULLs as one distinct group, returning 6 rows (80, 90, NULL, 70, 85, 60), whereas SELECT COUNT(DISTINCT Score) FROM Enrollments counts only unique non-NULL values, returning 5. For Track = 'Analytics' AND Score IS NOT NULL, the matching rows are E002 (90), E001 (80), and E004 (70), so ORDER BY Score DESC, Enrollment_ID ASC returns: E002, E001, E004.",
+"source_ids": ["SQL02", "SQL03", "SQL04", "SQL05", "SQL10", "SQL11", "SQL12", "SQL13", "SQL14", "SQL15", "SQL16", "SQL17", "SQL18", "SQL19"],
+"verdict": "Correct",
+"reason": "Accurately compares DISTINCT (6 rows including NULL) vs. COUNT(DISTINCT) (5 non-NULL values) and orders Analytics IDs.",
+"corrected_answer": null
+}
+]
+},
+{
+"topic": "REGRESSION",
+"summary": [
+{
+"point": "Simple linear regression predicts a numerical target y from an independent predictor x using y_hat = b0 + b1 * x, where b0 is the y-intercept at x = 0 and b1 is the slope (change in y_hat per 1-unit increase in x).",
+"source_ids": ["REG01", "REG02", "REG03", "REG04", "REG05", "REG06"]
+},
+{
+"point": "Least-squares parameters are b1 = sum((x_i - x_bar)*(y_i - y_bar)) / sum((x_i - x_bar)^2) for sum((x_i - x_bar)^2) > 0 and b0 = y_bar - b1 * x_bar.",
+"source_ids": ["REG07"]
+},
+{
+"point": "A residual is e_i = y_i - y_hat_i (Actual minus Predicted); positive residuals mean underprediction, negative residuals mean overprediction, and zero means an exact match.",
+"source_ids": ["REG09", "REG10"]
+},
+{
+"point": "MAE = (1 / n) * sum(|e_i|) measures average error magnitude, while MSE = (1 / n) * sum(e_i^2) squares residuals and therefore penalizes large errors much more heavily than MAE.",
+"source_ids": ["REG11", "REG12", "REG20"]
+},
+{
+"point": "Predictions are most reliable within the training x-range (extrapolation outside that range can produce impossible values), and linear regression captures linear association rather than curved patterns or causation.",
+"source_ids": ["REG18", "REG19"]
+}
+],
+"items": [
+{
+"question_id": "Q21",
+"question": "In a simple linear regression equation y_hat = b0 + b1 * x, what do the slope (b1) and the y-intercept (b0) represent, and how does a positive slope differ from a negative slope?",
+"raw_answer": "The y-intercept (b0) is the predicted value y_hat when x = 0, and the slope (b1) is the expected change in y_hat for every 1-unit increase in x. A positive slope (b1 > 0) means y_hat increases as x increases, whereas a negative slope (b1 < 0) means y_hat decreases as x increases.",
+"source_ids": ["REG03", "REG04", "REG05", "REG06"],
+"verdict": "Correct",
+"reason": "Matches REG03, REG04, REG05, and REG06.",
+"corrected_answer": null
+},
+{
+"question_id": "Q22",
+"question": "Using Synthetic Regression Example 1 (y_hat = 30 + 6 * x) and Synthetic Dataset R1 ((2, 44), (4, 50), (6, 68), (8, 78)), calculate the predicted value and residual for each point, then compute the Mean Absolute Error (MAE) and Mean Squared Error (MSE).",
+"raw_answer": "For (2, 44): y_hat = 30 + 6(2) = 42, residual e = 44 - 42 = +2. For (4, 50): y_hat = 30 + 6(4) = 54, residual e = 50 - 54 = -4. For (6, 68): y_hat = 30 + 6(6) = 66, residual e = 68 - 66 = +2. For (8, 78): y_hat = 30 + 6(8) = 78, residual e = 78 - 78 = 0. MAE = (|2| + |-4| + |2| + |0|) / 4 = 8 / 4 = 2. MSE = (2^2 + (-4)^2 + 2^2 + 0^2) / 4 = (4 + 16 + 4 + 0) / 4 = 24 / 4 = 6.",
+"source_ids": ["REG08", "REG09", "REG11", "REG12", "REG13", "REG14"],
+"verdict": "Correct",
+"reason": "All predictions, residuals, MAE = 2, and MSE = 6 match REG08-REG14.",
+"corrected_answer": null
+},
+{
+"question_id": "Q23",
+"question": "For Synthetic Regression Example 1 (y_hat = 30 + 6 * x, trained on x from 1 to 10 hours), one student checks (4, 50) and claims the residual is +4 meaning the model underpredicted, while another student predicts y_hat = 150 for x = 20 hours and claims the prediction is fully reliable. Identify and correct every error in both statements.",
+"raw_answer": "First student: at x = 4, y_hat = 30 + 6(4) = 54, so the residual is Actual minus Predicted: e = 50 - 54 = -4 (not +4), and a negative residual means the model overpredicted (actual < predicted), not underpredicted. Second student: while 30 + 6(20) = 150 arithmetically, x = 20 is far outside the training range of 1 to 10 hours; predicting outside the observed range is extrapolation and produces an impossible quiz score above 100, so it is not reliable.",
+"source_ids": ["REG08", "REG09", "REG10", "REG13", "REG14", "REG18"],
+"verdict": "Correct",
+"reason": "Correctly addresses residual sign, overprediction interpretation, extrapolation, and out-of-bounds score > 100.",
+"corrected_answer": null
+},
+{
+"question_id": "Q24",
+"question": "Compute the coefficient of determination (R^2) and adjusted R^2 for Synthetic Dataset R1 under the regression model y_hat = 30 + 6 * x.",
+"raw_answer": "Information not available in the provided notes.",
+"source_ids": [],
+"verdict": "Unverifiable",
+"reason": "Coefficient of determination (R^2) and adjusted R^2 are not defined or mentioned in the provided notes.",
+"corrected_answer": "Information not available in the provided notes."
+},
+{
+"question_id": "Q25",
+"question": "Using the least-squares formulas in the notes, fit a simple linear regression equation y_hat = b0 + b1 * x to Synthetic Dataset R3 ((1, 11), (2, 13), (3, 21)), and then calculate the residuals and Mean Squared Error (MSE) on those three observations.",
+"raw_answer": "For (1, 11), (2, 13), (3, 21): x_bar = (1 + 2 + 3) / 3 = 2 and y_bar = (11 + 13 + 21) / 3 = 15. Deviations (x_i - x_bar) are -1, 0, +1 and (y_i - y_bar) are -4, -2, +6. b1 = ((-1)(-4) + (0)(-2) + (1)(6)) / ((-1)^2 + 0^2 + 1^2) = (4 + 0 + 6) / 2 = 10 / 2 = 5. b0 = 15 - 5(2) = 5, giving y_hat = 5 + 5 * x. Predictions and residuals: at x = 1, y_hat = 10, e = 11 - 10 = +1; at x = 2, y_hat = 15, e = 13 - 15 = -2; at x = 3, y_hat = 20, e = 21 - 20 = +1. MSE = (1^2 + (-2)^2 + 1^2) / 3 = (1 + 4 + 1) / 3 = 6 / 3 = 2.",
+"source_ids": ["REG03", "REG07", "REG08", "REG09", "REG12", "REG17"],
+"verdict": "Correct",
+"reason": "Least-squares slope b1 = 5, intercept b0 = 5, residuals (+1, -2, +1), and MSE = 2 follow REG03-REG17.",
+"corrected_answer": null
+},
+{
+"question_id": "Q26",
+"question": "How is a residual defined in regression, what do positive and negative residuals indicate about predictions, and why does Mean Squared Error (MSE) penalize large errors more heavily than Mean Absolute Error (MAE)?",
+"raw_answer": "A residual is defined as Actual minus Predicted: e_i = y_i - y_hat_i. A positive residual (e_i > 0) indicates the model underpredicted (actual > predicted), while a negative residual (e_i < 0) indicates the model overpredicted (actual < predicted). MSE squares each residual before averaging (MSE = (1 / n) * sum(e_i^2)), whereas MAE averages absolute residuals (MAE = (1 / n) * sum(|e_i|)), so squaring causes large errors to grow much more sharply in MSE.",
+"source_ids": ["REG09", "REG10", "REG11", "REG12", "REG20"],
+"verdict": "Correct",
+"reason": "Accurately summarizes residual definition, sign meaning, and MSE vs. MAE squaring behavior per REG09-REG12 and REG20.",
+"corrected_answer": null
+},
+{
+"question_id": "Q27",
+"question": "Fit a multiple linear regression model with L2 (Ridge) regularization to predict quiz scores from both weekly study hours and attendance percentage.",
+"raw_answer": "Information not available in the provided notes.",
+"source_ids": [],
+"verdict": "Unverifiable",
+"reason": "Multiple linear regression, L2 (Ridge) regularization, and attendance percentage data are not in the provided notes.",
+"corrected_answer": "Information not available in the provided notes."
+},
+{
+"question_id": "Q28",
+"question": "Using Synthetic Regression Example 2 (y_hat = 92 - 4 * x) and Synthetic Dataset R2 ((1, 89), (3, 77), (5, 75), (7, 63)), calculate the predicted score for x = 4 missed revision sessions, and compute the MAE and MSE across Synthetic Dataset R2.",
+"raw_answer": "At x = 4: y_hat = 92 - 4(4) = 76. Across Dataset R2: (1, 89) -> y_hat = 88, e = +1; (3, 77) -> y_hat = 80, e = -3; (5, 75) -> y_hat = 72, e = +3; (7, 63) -> y_hat = 64, e = -1. MAE = (|1| + |-3| + |3| + |-1|) / 4 = 8 / 4 = 2. MSE = (1^2 + (-3)^2 + 3^2 + (-1)^2) / 4 = (1 + 9 + 9 + 1) / 4 = 20 / 4 = 5.",
+"source_ids": ["REG08", "REG09", "REG11", "REG12", "REG15", "REG16"],
+"verdict": "Correct",
+"reason": "Prediction (76), residuals (+1, -3, +3, -1), MAE = 2, and MSE = 5 match REG08-REG16.",
+"corrected_answer": null
+},
+{
+"question_id": "Q29",
+"question": "Observing Synthetic Regression Example 2 (y_hat = 92 - 4 * x, trained on x from 0 to 8 missed sessions), a learner claims that missing x = 30 sessions will reliably produce a score of -28 and that the negative slope proves missed sessions directly cause lower scores. Identify the two errors in this reasoning using the notes.",
+"raw_answer": "First, x = 30 lies far outside the training range of 0 to 8 missed sessions; predicting outside that range is extrapolation and yields an impossible negative test score (-28, below 0), so it is not reliable. Second, a linear regression fit shows association between x and y and does not by itself prove causation.",
+"source_ids": ["REG06", "REG15", "REG18", "REG19"],
+"verdict": "Correct",
+"reason": "Identifies extrapolation beyond [0, 8] producing impossible score < 0 (REG15, REG18) and association vs. causation (REG19).",
+"corrected_answer": null
+},
+{
+"question_id": "Q30",
+"question": "Compare the MAE and MSE of Synthetic Dataset R1 under y_hat = 30 + 6 * x before and after hypothetically replacing (8, 78) with the outlier observation (8, 90) while keeping the same equation, and explain what this comparison demonstrates about MAE versus MSE.",
+"raw_answer": "Before replacement, residuals on R1 are (+2, -4, +2, 0), giving MAE = 8 / 4 = 2 and MSE = 24 / 4 = 6. Replacing (8, 78) with (8, 90) (where y_hat = 78) changes the fourth residual from 0 to 90 - 78 = +12, so residuals become (+2, -4, +2, +12). New MAE = (2 + 4 + 2 + 12) / 4 = 20 / 4 = 5 (up by 3), while new MSE = (4 + 16 + 4 + 144) / 4 = 168 / 4 = 42 (up by 36). This demonstrates that because MSE squares residuals before averaging, a single large error increases MSE far more sharply than MAE, leaving a modest MAE alongside a high MSE.",
+"source_ids": ["REG08", "REG09", "REG11", "REG12", "REG13", "REG14", "REG20"],
+"verdict": "Correct",
+"reason": "Accurately computes before/after MAE (2 vs. 5) and MSE (6 vs. 42) and explains the squaring sensitivity per REG20.",
+"corrected_answer": null
+}
+]
+}
+],
+"teacher_approval": "PENDING_TEACHER_REVIEW"
+}

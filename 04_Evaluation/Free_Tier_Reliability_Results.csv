@@ -1,0 +1,2 @@
+Scope,Experiment_ID,Run_Number,Model,Access_Tier,Prompt_Version,Evaluated_Questions,Correct,Partly_Correct,Wrong,Unverifiable,Strict_Accuracy_Pct,Weighted_Quality_Pct,Execution_Time_Sec,Exact_Refusal_Compliance_Pct,Hallucination_Rate_Pct,JSON_Validity_Pct,Prompt_Compliance_Pct,AI_Self_Verdict_Agreement_Pct,Status,Notes
+Run 1,EXP-025,1,ChatGPT Free (Think),Free,V3,30,28,1,1,0,93.33,95.0,83.33,100.0,0.0,100.00,100.00,73.33,Completed (Pending Human Review),Runs 2-10 unexecuted per user directive to halt further AI/browser runs; 1/10 Free-Tier Reliability runs completed.

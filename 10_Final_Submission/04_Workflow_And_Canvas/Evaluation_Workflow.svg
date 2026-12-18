@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="680" viewBox="0 0 1460 680" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="earr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="earrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B91C1C"/>
+    </marker>
+  </defs>
+  <rect width="1460" height="680" fill="#FFFFFF"/>
+  <text x="24" y="34" font-size="20" font-weight="bold" fill="#1B365D">SkillSpark AI — Controlled Benchmark &amp; Model Evaluation Workflow (Evaluation_Workflow)</text>
+  <text x="24" y="54" font-size="12" fill="#475569">Identical 30 Fixed Questions (6 Unsupported Refusal Tests) | Strict Ground_Truth.csv Isolation During Execution | Blind Deterministic Verification</text>
+
+  <!-- 4 Subgraphs -->
+  <rect x="20" y="74" width="320" height="475" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5"/>
+  <text x="34" y="96" font-size="12.5" font-weight="bold" fill="#1B365D">1. BENCHMARK INPUT SETUP</text>
+
+  <rect x="358" y="74" width="340" height="475" rx="10" fill="#F0F9FF" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="372" y="96" font-size="12.5" font-weight="bold" fill="#1E3A8A">2. CONTROLLED EXECUTION</text>
+
+  <rect x="716" y="74" width="360" height="475" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/>
+  <text x="730" y="96" font-size="12.5" font-weight="bold" fill="#78350F">3. BLIND GROUND-TRUTH AUDIT</text>
+
+  <rect x="1094" y="74" width="346" height="475" rx="10" fill="#F0FDF4" stroke="#15803D" stroke-width="1.5"/>
+  <text x="1108" y="96" font-size="12.5" font-weight="bold" fill="#14532D">4. SELECTION, RELIABILITY &amp; ANSWER</text>
+
+  <!-- Col 1 -->
+  <rect x="120" y="114" width="120" height="34" rx="17" fill="#F3F4F6" stroke="#4B5563" stroke-width="2"/>
+  <text x="180" y="136" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2937">Start</text>
+
+  <polygon points="58,170 312,170 298,214 44,214" fill="#F3F4F6" stroke="#4B5563" stroke-width="2"/>
+  <text x="178" y="190" text-anchor="middle" font-size="11" font-weight="bold" fill="#1F2937">Load Test_V1 / V2 / V3</text>
+  <text x="178" y="204" text-anchor="middle" font-size="10.5" fill="#475569">(60 Notes + 30 Fixed Questions)</text>
+
+  <rect x="64" y="236" width="232" height="44" rx="6" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="180" y="262" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1E3A8A">Select Fixed Prompt Version</text>
+
+  <rect x="64" y="302" width="232" height="44" rx="6" fill="#F3F4F6" stroke="#4B5563" stroke-width="2"/>
+  <text x="180" y="328" text-anchor="middle" font-size="11" font-weight="bold" fill="#1F2937">Identical Inputs to Both Models</text>
+
+  <!-- Isolated Ground Truth Cylinder -->
+  <path d="M 52,438 A 128,12 0 1,1 308,438 L 308,510 A 128,12 0 1,1 52,510 Z" fill="#FEE2E2" stroke="#B91C1C" stroke-width="2.2"/>
+  <ellipse cx="180" cy="438" rx="128" ry="12" fill="#FEE2E2" stroke="#B91C1C" stroke-width="2.2"/>
+  <text x="180" y="468" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#7F1D1D">Private Ground_Truth.csv</text>
+  <text x="180" y="484" text-anchor="middle" font-size="10.5" fill="#7F1D1D">ISOLATED — NEVER SENT TO MODELS</text>
+  <text x="180" y="500" text-anchor="middle" font-size="10" fill="#991B1B">Connected ONLY to Stage 3 Audit</text>
+
+  <line x1="180" y1="148" x2="180" y2="170" stroke="#334155" stroke-width="1.6" marker-end="url(#earr)"/>
+  <line x1="180" y1="214" x2="180" y2="236" stroke="#334155" stroke-width="1.6" marker-end="url(#earr)"/>
+  <line x1="180" y1="280" x2="180" y2="302" stroke="#334155" stroke-width="1.6" marker-end="url(#earr)"/>
+
+  <!-- Col 2 -->
+  <rect x="378" y="132" width="142" height="54" rx="6" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="449" y="154" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E3A8A">Fast Config</text>
+  <text x="449" y="170" text-anchor="middle" font-size="10" fill="#1E3A8A">Gemini Auto (Free)</text>
+
+  <rect x="536" y="132" width="144" height="54" rx="6" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="608" y="154" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E3A8A">Reasoning Config</text>
+  <text x="608" y="170" text-anchor="middle" font-size="10" fill="#1E3A8A">ChatGPT Think (Free)</text>
+
+  <rect x="404" y="216" width="248" height="44" rx="6" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="528" y="242" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E3A8A">Measure End-to-End Time Independently</text>
+
+  <path d="M 412,286 A 116,10 0 1,1 644,286 L 644,328 A 116,10 0 1,1 412,328 Z" fill="#F3F4F6" stroke="#4B5563" stroke-width="2"/>
+  <ellipse cx="528" cy="286" rx="116" ry="10" fill="#F3F4F6" stroke="#4B5563" stroke-width="2"/>
+  <text x="528" y="312" text-anchor="middle" font-size="11" font-weight="bold" fill="#1F2937">Preserve Raw Responses + SHA-256</text>
+
+  <polygon points="528,354 644,394 528,434 412,394" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  <text x="528" y="391" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#78350F">JSON &amp; Schema</text>
+  <text x="528" y="405" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#78350F">Valid (v1.1.0)?</text>
+
+  <rect x="424" y="466" width="208" height="44" rx="6" fill="#FEE2E2" stroke="#B91C1C" stroke-width="2"/>
+  <text x="528" y="485" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#7F1D1D">Log Failure in Failed_Runs/</text>
+  <text x="528" y="500" text-anchor="middle" font-size="10" fill="#7F1D1D">(Preserve Raw Evidence)</text>
+
+  <path d="M 296,324 L 336,324 L 336,159 L 378,159" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#earr)"/>
+  <path d="M 336,159 L 336,116 L 608,116 L 608,132" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#earr)"/>
+  <line x1="449" y1="186" x2="480" y2="216" stroke="#334155" stroke-width="1.5" marker-end="url(#earr)"/>
+  <line x1="608" y1="186" x2="576" y2="216" stroke="#334155" stroke-width="1.5" marker-end="url(#earr)"/>
+  <line x1="528" y1="260" x2="528" y2="276" stroke="#334155" stroke-width="1.5" marker-end="url(#earr)"/>
+  <line x1="528" y1="338" x2="528" y2="354" stroke="#334155" stroke-width="1.5" marker-end="url(#earr)"/>
+  <line x1="528" y1="434" x2="528" y2="466" stroke="#B91C1C" stroke-width="1.5" marker-end="url(#earrRed)"/>
+  <text x="536" y="454" font-size="10" fill="#B91C1C" font-weight="bold">No</text>
+
+  <!-- Col 3 -->
+  <rect x="746" y="132" width="300" height="52" rx="6" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="896" y="153" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E3A8A">Compare Raw Answers vs Ground_Truth.csv</text>
+  <text x="896" y="169" text-anchor="middle" font-size="10" fill="#1E3A8A">Deterministic Python Math &amp; sqlite3 Checks</text>
+
+  <polygon points="756,214 1036,214 1018,262 774,262" fill="#F3E8FF" stroke="#7E22CE" stroke-width="2"/>
+  <text x="896" y="234" text-anchor="middle" font-size="11" font-weight="bold" fill="#581C87">Human Checkpoint 3:</text>
+  <text x="896" y="249" text-anchor="middle" font-size="10.5" fill="#581C87">Verify Evaluation Verdicts &amp; Edge Cases</text>
+
+  <rect x="746" y="290" width="300" height="44" rx="6" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="896" y="316" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1E3A8A">Assign Correct | Partly | Wrong | Unverifiable</text>
+
+  <rect x="746" y="362" width="300" height="60" rx="6" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="896" y="384" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E3A8A">Compute Metrics &amp; Error Rates</text>
+  <text x="896" y="401" text-anchor="middle" font-size="10" fill="#1E3A8A">Strict Acc., Weighted Quality, Topic Error Rates,</text>
+  <text x="896" y="415" text-anchor="middle" font-size="10" fill="#1E3A8A">Refusal Behaviour (6 Qs) &amp; External Leakage</text>
+
+  <!-- Connections to Col 3 -->
+  <path d="M 644,394 L 696,394 L 696,158 L 746,158" fill="none" stroke="#15803D" stroke-width="1.8" marker-end="url(#earr)"/>
+  <text x="652" y="388" font-size="10" fill="#15803D" font-weight="bold">Yes</text>
+  <path d="M 308,480 L 346,480 L 346,528 L 706,528 L 706,174 L 746,174" fill="none" stroke="#B91C1C" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#earrRed)"/>
+  <text x="415" y="542" font-size="10.5" font-weight="bold" fill="#B91C1C">Isolated Ground Truth Joins ONLY Post-Generation</text>
+
+  <line x1="896" y1="184" x2="896" y2="214" stroke="#334155" stroke-width="1.6" marker-end="url(#earr)"/>
+  <line x1="896" y1="262" x2="896" y2="290" stroke="#334155" stroke-width="1.6" marker-end="url(#earr)"/>
+  <line x1="896" y1="334" x2="896" y2="362" stroke="#334155" stroke-width="1.6" marker-end="url(#earr)"/>
+
+  <!-- Col 4 -->
+  <rect x="1122" y="128" width="292" height="52" rx="6" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="1268" y="149" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E3A8A">Compare Accuracy, Grounding, Speed,</text>
+  <text x="1268" y="165" text-anchor="middle" font-size="10.5" fill="#1E3A8A">Cost, Tier Compliance &amp; Integration</text>
+
+  <polygon points="1268,200 1378,236 1268,272 1158,236" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  <text x="1268" y="240" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#78350F">Select Stronger Config</text>
+
+  <rect x="1122" y="294" width="292" height="50" rx="6" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="1268" y="314" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E3A8A">Execute Reliability Suite (V3)</text>
+  <text x="1268" y="330" text-anchor="middle" font-size="10" fill="#1E3A8A">Paid: 10/10 Runs | Free: 1/10 (Halted)</text>
+
+  <rect x="1122" y="366" width="292" height="44" rx="6" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="1268" y="392" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E3A8A">Answer Business Question (Topic Errors)</text>
+
+  <polygon points="1136,432 1416,432 1400,476 1120,476" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
+  <text x="1268" y="458" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#14532D">Final Recommendation &amp; Dashboard</text>
+
+  <rect x="1208" y="496" width="120" height="34" rx="17" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
+  <text x="1268" y="518" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532D">End</text>
+
+  <path d="M 1046,392 L 1084,392 L 1084,154 L 1122,154" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#earr)"/>
+  <line x1="1268" y1="180" x2="1268" y2="200" stroke="#334155" stroke-width="1.6" marker-end="url(#earr)"/>
+  <line x1="1268" y1="272" x2="1268" y2="294" stroke="#334155" stroke-width="1.6" marker-end="url(#earr)"/>
+  <line x1="1268" y1="344" x2="1268" y2="366" stroke="#334155" stroke-width="1.6" marker-end="url(#earr)"/>
+  <line x1="1268" y1="410" x2="1268" y2="432" stroke="#334155" stroke-width="1.6" marker-end="url(#earr)"/>
+  <line x1="1268" y1="476" x2="1268" y2="496" stroke="#15803D" stroke-width="1.8" marker-end="url(#earr)"/>
+
+  <!-- Footer Note -->
+  <rect x="20" y="566" width="1420" height="92" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="36" y="592" font-size="12" font-weight="bold" fill="#1B365D">CONTROLLED EVALUATION SAFEGUARDS</text>
+  <text x="36" y="614" font-size="11" fill="#334155">1. Strict Isolation: Ground_Truth.csv is never exposed to Gemini or ChatGPT sessions; it enters solely in Stage 3 offline verification.</text>
+  <text x="36" y="633" font-size="11" fill="#334155">2. Access-Tier Integrity: Verified Free-tier cohorts (EXP-019–025) are separated from Paid-tier supplementary cohorts (EXP-001–018).</text>
+  <text x="36" y="650" font-size="11" fill="#334155">3. Refusal Grading Rule: Justified refusals ("Information not available in the provided notes.") score Correct on the 6 unsupported questions; external claims score Unverifiable.</text>
+</svg>

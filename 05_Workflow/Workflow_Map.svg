@@ -1,0 +1,265 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="880" viewBox="0 0 1500 880" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="arrDash" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F6E6E"/>
+    </marker>
+  </defs>
+  <rect width="1500" height="880" fill="#FFFFFF"/>
+  <text x="24" y="34" font-size="20" font-weight="bold" fill="#1B365D">SkillSpark AI — Four-Stage Source-Grounded Educational Workflow (Workflow_Map)</text>
+  <text x="24" y="54" font-size="12" fill="#475569">Special Constraint: NO CONTENT OUTSIDE THE PROVIDED NOTES | Persistent Source Notes Grounding | Bounded Retries (Max 2) + Mandatory HITL Gates</text>
+
+  <!-- Subgraph Boxes -->
+  <rect x="20" y="72" width="335" height="655" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5"/>
+  <text x="34" y="94" font-size="13" font-weight="bold" fill="#1B365D">STAGE 1 – APPROVED COURSE NOTES</text>
+
+  <rect x="372" y="72" width="350" height="655" rx="10" fill="#F0F9FF" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="386" y="94" font-size="13" font-weight="bold" fill="#1E3A8A">STAGE 2 – AI CONTENT GENERATION</text>
+
+  <rect x="740" y="72" width="380" height="655" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/>
+  <text x="754" y="94" font-size="13" font-weight="bold" fill="#78350F">STAGE 3 – SOURCE VERIFICATION</text>
+
+  <rect x="1138" y="72" width="342" height="655" rx="10" fill="#F0FDF4" stroke="#15803D" stroke-width="1.5"/>
+  <text x="1152" y="94" font-size="13" font-weight="bold" fill="#14532D">STAGE 4 – REVISION PACK</text>
+
+  <!-- STAGE 1 NODES -->
+  <rect x="125" y="114" width="120" height="36" rx="18" fill="#F3F4F6" stroke="#4B5563" stroke-width="2"/>
+  <text x="185" y="137" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F2937">Start</text>
+
+  <polygon points="90,174 295,174 280,214 75,214" fill="#F3F4F6" stroke="#4B5563" stroke-width="2"/>
+  <text x="185" y="198" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1F2937">Receive Educational Notes</text>
+
+  <rect x="78" y="238" width="214" height="44" rx="6" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="185" y="264" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1E3A8A">Validate Source IDs &amp; Format</text>
+
+  <polygon points="185,302 285,342 185,382 85,342" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  <text x="185" y="339" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#78350F">Missing or</text>
+  <text x="185" y="352" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#78350F">Duplicate IDs?</text>
+
+  <!-- Human Checkpoint 1 (Trapezoid) -->
+  <polygon points="62,406 308,406 292,450 78,450" fill="#F3E8FF" stroke="#7E22CE" stroke-width="2"/>
+  <text x="185" y="426" text-anchor="middle" font-size="11" font-weight="bold" fill="#581C87">Human Checkpoint 1:</text>
+  <text x="185" y="440" text-anchor="middle" font-size="11" fill="#581C87">Teacher Review</text>
+
+  <polygon points="185,472 275,510 185,548 95,510" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  <text x="185" y="514" text-anchor="middle" font-size="11" font-weight="bold" fill="#78350F">Notes Approved?</text>
+
+  <rect x="36" y="566" width="142" height="48" rx="6" fill="#FEE2E2" stroke="#B91C1C" stroke-width="2"/>
+  <text x="107" y="587" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#7F1D1D">Return Rejected</text>
+  <text x="107" y="601" text-anchor="middle" font-size="10.5" fill="#7F1D1D">Notes to Fix</text>
+
+  <!-- Cylinder Store -->
+  <path d="M 192,642 A 68,12 0 1,1 328,642 L 328,694 A 68,12 0 1,1 192,694 Z" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
+  <ellipse cx="260" cy="642" rx="68" ry="12" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
+  <text x="260" y="670" text-anchor="middle" font-size="11" font-weight="bold" fill="#14532D">Approved Source</text>
+  <text x="260" y="684" text-anchor="middle" font-size="11" font-weight="bold" fill="#14532D">Notes (60 IDs)</text>
+
+  <!-- Stage 1 Arrows -->
+  <line x1="185" y1="150" x2="185" y2="174" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="185" y1="214" x2="185" y2="238" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="185" y1="282" x2="185" y2="302" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="185" y1="382" x2="185" y2="406" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="193" y="397" font-size="10" fill="#15803D" font-weight="bold">No</text>
+  <path d="M 85,342 L 50,342 L 50,566" fill="none" stroke="#B91C1C" stroke-width="1.5" marker-end="url(#arrRed)"/>
+  <text x="55" y="336" font-size="10" fill="#B91C1C" font-weight="bold">Yes</text>
+  <line x1="185" y1="450" x2="185" y2="472" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+  <path d="M 140,528 L 107,528 L 107,566" fill="none" stroke="#B91C1C" stroke-width="1.5" marker-end="url(#arrRed)"/>
+  <text x="115" y="544" font-size="10" fill="#B91C1C" font-weight="bold">No</text>
+  <path d="M 36,590 L 28,590 L 28,194 L 82,194" fill="none" stroke="#B91C1C" stroke-width="1.4" marker-end="url(#arrRed)"/>
+  <path d="M 260,520 L 260,630" fill="none" stroke="#15803D" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="268" y="580" font-size="10" fill="#15803D" font-weight="bold">Yes</text>
+
+  <!-- STAGE 2 NODES -->
+  <rect x="422" y="114" width="248" height="44" rx="6" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="546" y="140" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1E3A8A">P1: Generate Topic Summaries</text>
+
+  <polygon points="546,180 656,216 546,252 436,216" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  <text x="546" y="213" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#78350F">Summary Grounded?</text>
+  <text x="546" y="226" text-anchor="middle" font-size="10" fill="#78350F">(Gate 2a)</text>
+
+  <rect x="422" y="278" width="248" height="44" rx="6" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="546" y="304" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1E3A8A">P2: Generate Practice Questions</text>
+
+  <polygon points="546,342 666,380 546,418 426,380" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  <text x="546" y="377" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#78350F">Count, Unique &amp; Valid?</text>
+  <text x="546" y="390" text-anchor="middle" font-size="10" fill="#78350F">(Gate 2b)</text>
+
+  <rect x="422" y="444" width="248" height="44" rx="6" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="546" y="464" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1E3A8A">P3: Generate Model Answers</text>
+  <text x="546" y="479" text-anchor="middle" font-size="10.5" fill="#1E3A8A">+ Attach Supporting Source IDs</text>
+
+  <polygon points="546,512 662,550 546,588 430,550" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  <text x="546" y="547" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#78350F">Valid JSON &amp; Schema?</text>
+  <text x="546" y="560" text-anchor="middle" font-size="10" fill="#78350F">(Validator v1.1.0)</text>
+
+  <rect x="442" y="618" width="208" height="42" rx="6" fill="#FEE2E2" stroke="#B91C1C" stroke-width="2"/>
+  <text x="546" y="643" text-anchor="middle" font-size="11" font-weight="bold" fill="#7F1D1D">Regenerate / Repair Failed Step</text>
+
+  <line x1="546" y1="158" x2="546" y2="180" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="546" y1="252" x2="546" y2="278" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="554" y="268" font-size="10" fill="#15803D" font-weight="bold">Yes</text>
+  <line x1="546" y1="322" x2="546" y2="342" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="546" y1="418" x2="546" y2="444" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="554" y="434" font-size="10" fill="#15803D" font-weight="bold">Yes</text>
+  <line x1="546" y1="488" x2="546" y2="512" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+  <!-- Failed feedback arrows inside Stage 2 -->
+  <path d="M 656,216 L 696,216 L 696,639 L 650,639" fill="none" stroke="#B91C1C" stroke-width="1.4" marker-end="url(#arrRed)"/>
+  <text x="662" y="210" font-size="10" fill="#B91C1C" font-weight="bold">No</text>
+  <path d="M 666,380 L 688,380 L 688,639" fill="none" stroke="#B91C1C" stroke-width="1.4"/>
+  <text x="668" y="374" font-size="10" fill="#B91C1C" font-weight="bold">No</text>
+  <line x1="546" y1="588" x2="546" y2="618" stroke="#B91C1C" stroke-width="1.5" marker-end="url(#arrRed)"/>
+  <text x="554" y="606" font-size="10" fill="#B91C1C" font-weight="bold">No</text>
+  <path d="M 442,639 L 392,639 L 392,136 L 422,136" fill="none" stroke="#B91C1C" stroke-width="1.4" marker-end="url(#arrRed)"/>
+
+  <!-- Persistent Source Notes Grounding Links (Stage 1 Store -> Stage 2 & 3) -->
+  <path d="M 328,670 L 364,670 L 364,130 L 422,130" fill="none" stroke="#0F6E6E" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrDash)"/>
+  <path d="M 364,300 L 422,300" fill="none" stroke="#0F6E6E" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrDash)"/>
+  <path d="M 364,466 L 422,466" fill="none" stroke="#0F6E6E" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrDash)"/>
+  <path d="M 260,706 L 260,718 L 728,718 L 728,200 L 792,200" fill="none" stroke="#0F6E6E" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrDash)"/>
+  <text x="480" y="713" font-size="10.5" font-weight="bold" fill="#0F6E6E">Persistent Original Source Notes Context Available Across Summarisation, Q-Gen, Answering &amp; Verification</text>
+
+  <!-- STAGE 3 NODES -->
+  <path d="M 810,118 A 118,11 0 1,1 1046,118 L 1046,158 A 118,11 0 1,1 810,158 Z" fill="#F3F4F6" stroke="#4B5563" stroke-width="2"/>
+  <ellipse cx="928" cy="118" rx="118" ry="11" fill="#F3F4F6" stroke="#4B5563" stroke-width="2"/>
+  <text x="928" y="142" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1F2937">Preserve Immutable raw_answer</text>
+
+  <rect x="792" y="178" width="272" height="54" rx="6" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="928" y="199" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1E3A8A">P4: Compare vs. Source Notes</text>
+  <text x="928" y="216" text-anchor="middle" font-size="10.5" fill="#1E3A8A">Check IDs, Math, SQL &amp; Leakage</text>
+
+  <rect x="782" y="250" width="292" height="42" rx="6" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="928" y="275" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1E3A8A">Classify: Correct | Partly | Wrong | Unverifiable</text>
+
+  <path d="M 812,312 A 116,10 0 1,1 1044,312 L 1044,350 A 116,10 0 1,1 812,350 Z" fill="#F3F4F6" stroke="#4B5563" stroke-width="2"/>
+  <ellipse cx="928" cy="312" rx="116" ry="10" fill="#F3F4F6" stroke="#4B5563" stroke-width="2"/>
+  <text x="928" y="335" text-anchor="middle" font-size="11" font-weight="bold" fill="#1F2937">Record Verdicts in Audit Log</text>
+
+  <polygon points="928,370 1030,404 928,438 826,404" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  <text x="928" y="408" text-anchor="middle" font-size="11" font-weight="bold" fill="#78350F">Flagged?</text>
+
+  <polygon points="842,462 932,494 842,526 752,494" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  <text x="842" y="498" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#78350F">Retries &lt;= 2?</text>
+
+  <rect x="954" y="472" width="152" height="44" rx="6" fill="#FEE2E2" stroke="#B91C1C" stroke-width="2"/>
+  <text x="1030" y="491" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#7F1D1D">P5: Route Correction</text>
+  <text x="1030" y="505" text-anchor="middle" font-size="10" fill="#7F1D1D">&amp; Re-verify (P4)</text>
+
+  <polygon points="762,550 962,550 946,594 778,594" fill="#F3E8FF" stroke="#7E22CE" stroke-width="2"/>
+  <text x="862" y="570" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#581C87">Human Checkpoint 2:</text>
+  <text x="862" y="584" text-anchor="middle" font-size="10.5" fill="#581C87">Escalate Unresolved</text>
+
+  <polygon points="862,610 950,642 862,674 774,642" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  <text x="862" y="646" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#78350F">Resolved?</text>
+
+  <rect x="974" y="620" width="136" height="44" rx="6" fill="#FEE2E2" stroke="#B91C1C" stroke-width="2"/>
+  <text x="1042" y="639" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#7F1D1D">Exclude Unresolved /</text>
+  <text x="1042" y="653" text-anchor="middle" font-size="10.5" fill="#7F1D1D">Unsupported</text>
+
+  <!-- Stage 2 -> Stage 3 -->
+  <path d="M 662,550 L 714,550 L 714,136 L 810,136" fill="none" stroke="#15803D" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="676" y="544" font-size="10" fill="#15803D" font-weight="bold">Yes</text>
+
+  <!-- Stage 3 internal arrows -->
+  <line x1="928" y1="160" x2="928" y2="178" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="928" y1="232" x2="928" y2="250" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="928" y1="292" x2="928" y2="306" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="928" y1="350" x2="928" y2="370" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+  <path d="M 885,422 L 842,422 L 842,462" fill="none" stroke="#B91C1C" stroke-width="1.5" marker-end="url(#arrRed)"/>
+  <text x="850" y="444" font-size="10" fill="#B91C1C" font-weight="bold">Yes</text>
+  <line x1="932" y1="494" x2="954" y2="494" stroke="#B91C1C" stroke-width="1.5" marker-end="url(#arrRed)"/>
+  <text x="935" y="487" font-size="10" fill="#B91C1C" font-weight="bold">Yes</text>
+  <path d="M 1030,472 L 1030,445 L 1094,445 L 1094,205 L 1064,205" fill="none" stroke="#B91C1C" stroke-width="1.4" marker-end="url(#arrRed)"/>
+  <line x1="842" y1="526" x2="842" y2="550" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="850" y="542" font-size="10" fill="#B91C1C" font-weight="bold">No</text>
+  <line x1="862" y1="594" x2="862" y2="610" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="950" y1="642" x2="974" y2="642" stroke="#B91C1C" stroke-width="1.5" marker-end="url(#arrRed)"/>
+  <text x="952" y="635" font-size="10" fill="#B91C1C" font-weight="bold">No</text>
+
+  <!-- STAGE 4 NODES -->
+  <rect x="1182" y="118" width="256" height="52" rx="6" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="1310" y="139" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1E3A8A">P6: Assemble Verified Pack</text>
+  <text x="1310" y="156" text-anchor="middle" font-size="10.5" fill="#1E3A8A">Summaries, Qs, Answers &amp; IDs</text>
+
+  <rect x="1182" y="196" width="256" height="44" rx="6" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="1310" y="222" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E3A8A">Add AI Disclosure &amp; Pending Tag</text>
+
+  <polygon points="1310,264 1426,302 1310,340 1194,302" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  <text x="1310" y="306" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#78350F">Completeness Valid?</text>
+
+  <polygon points="1180,370 1440,370 1422,418 1198,418" fill="#F3E8FF" stroke="#7E22CE" stroke-width="2"/>
+  <text x="1310" y="391" text-anchor="middle" font-size="11" font-weight="bold" fill="#581C87">Human Checkpoint 4:</text>
+  <text x="1310" y="406" text-anchor="middle" font-size="11" fill="#581C87">Mandatory Teacher Approval</text>
+
+  <polygon points="1310,442 1418,480 1310,518 1202,480" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  <text x="1310" y="484" text-anchor="middle" font-size="11" font-weight="bold" fill="#78350F">Teacher Approved?</text>
+
+  <rect x="1162" y="544" width="160" height="44" rx="6" fill="#FEE2E2" stroke="#B91C1C" stroke-width="2"/>
+  <text x="1242" y="563" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#7F1D1D">Return Rejected</text>
+  <text x="1242" y="577" text-anchor="middle" font-size="10.5" fill="#7F1D1D">to Relevant Stage</text>
+
+  <polygon points="1202,608 1436,608 1420,650 1186,650" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
+  <text x="1310" y="633" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#14532D">Publish Approved Revision Pack</text>
+
+  <rect x="1250" y="670" width="120" height="36" rx="18" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
+  <text x="1310" y="693" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532D">End</text>
+
+  <!-- Stage 3 -> Stage 4 -->
+  <path d="M 1030,404 L 1126,404 L 1126,136 L 1182,136" fill="none" stroke="#15803D" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="1038" y="397" font-size="10" fill="#15803D" font-weight="bold">No (Correct)</text>
+  <path d="M 862,674 L 862,692 L 1126,692 L 1126,154 L 1182,154" fill="none" stroke="#15803D" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="870" y="687" font-size="10" fill="#15803D" font-weight="bold">Yes</text>
+
+  <!-- Stage 4 internal arrows -->
+  <line x1="1310" y1="170" x2="1310" y2="196" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="1310" y1="240" x2="1310" y2="264" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="1310" y1="340" x2="1310" y2="370" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="1318" y="358" font-size="10" fill="#15803D" font-weight="bold">Yes</text>
+  <path d="M 1194,302 L 1154,302 L 1154,144 L 1182,144" fill="none" stroke="#B91C1C" stroke-width="1.4" marker-end="url(#arrRed)"/>
+  <text x="1160" y="294" font-size="10" fill="#B91C1C" font-weight="bold">No</text>
+  <line x1="1310" y1="418" x2="1310" y2="442" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+  <path d="M 1255,500 L 1242,500 L 1242,544" fill="none" stroke="#B91C1C" stroke-width="1.5" marker-end="url(#arrRed)"/>
+  <text x="1222" y="520" font-size="10" fill="#B91C1C" font-weight="bold">No</text>
+  <path d="M 1368,500 L 1380,500 L 1380,608" fill="none" stroke="#15803D" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="1386" y="556" font-size="10" fill="#15803D" font-weight="bold">Yes</text>
+  <line x1="1310" y1="650" x2="1310" y2="670" stroke="#15803D" stroke-width="1.8" marker-end="url(#arr)"/>
+  <path d="M 1162,566 L 1110,566 L 1110,205 L 1064,205" fill="none" stroke="#B91C1C" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arrRed)"/>
+
+  <!-- LEGEND BAR -->
+  <rect x="20" y="746" width="1460" height="114" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="36" y="770" font-size="12.5" font-weight="bold" fill="#1B365D">FLOWCHART LEGEND – STANDARD SYMBOLS &amp; GOVERNANCE COLOUR CODE</text>
+
+  <rect x="40" y="786" width="90" height="28" rx="14" fill="#F3F4F6" stroke="#4B5563" stroke-width="1.8"/>
+  <text x="85" y="804" text-anchor="middle" font-size="10.5" fill="#1F2937">Start / End</text>
+  <text x="142" y="804" font-size="11" fill="#334155">Terminal</text>
+
+  <polygon points="222,786 312,786 300,814 210,814" fill="#F3F4F6" stroke="#4B5563" stroke-width="1.8"/>
+  <text x="261" y="804" text-anchor="middle" font-size="10.5" fill="#1F2937">Input / Output</text>
+
+  <rect x="342" y="786" width="128" height="28" rx="5" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.8"/>
+  <text x="406" y="804" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1E3A8A">AI Process (Blue)</text>
+
+  <polygon points="555,782 615,800 555,818 495,800" fill="#FEF3C7" stroke="#B45309" stroke-width="1.8"/>
+  <text x="555" y="804" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#78350F">Decision</text>
+
+  <polygon points="642,786 792,786 780,814 654,814" fill="#F3E8FF" stroke="#7E22CE" stroke-width="1.8"/>
+  <text x="717" y="804" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#581C87">Human Review (Purple)</text>
+
+  <rect x="816" y="786" width="136" height="28" rx="5" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.8"/>
+  <text x="884" y="804" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#7F1D1D">Error / Retry (Red)</text>
+
+  <rect x="974" y="786" width="150" height="28" rx="5" fill="#DCFCE7" stroke="#15803D" stroke-width="1.8"/>
+  <text x="1049" y="804" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#14532D">Approved Output (Green)</text>
+
+  <path d="M 1152,790 A 55,6 0 1,1 1262,790 L 1262,814 A 55,6 0 1,1 1152,814 Z" fill="#F3F4F6" stroke="#4B5563" stroke-width="1.8"/>
+  <ellipse cx="1207" cy="790" rx="55" ry="6" fill="#F3F4F6" stroke="#4B5563" stroke-width="1.8"/>
+  <text x="1207" y="807" text-anchor="middle" font-size="10" fill="#1F2937">Stored Audit</text>
+
+  <line x1="1285" y1="800" x2="1340" y2="800" stroke="#0F6E6E" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrDash)"/>
+  <text x="1348" y="804" font-size="10.5" font-weight="bold" fill="#0F6E6E">Source Context</text>
+  <text x="40" y="844" font-size="11" fill="#475569">Note: No content enters the learner revision pack without passing Automated Schema/Grounding Gates, Bounded Correction (Retries &lt;= 2), and Mandatory Teacher Approval (Checkpoint 4).</text>
+</svg>

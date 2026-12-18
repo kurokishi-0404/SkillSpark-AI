@@ -1,0 +1,16 @@
+Analysis_Cohort,Topic,Answers,Correct,Partly_Correct,Wrong,Unverifiable,Strict_Accuracy_Pct,Weighted_Quality_Pct,Wrong_Answer_Rate_Pct,Non_Fully_Correct_Rate_Pct,External_Knowledge_Leakage_Incidents
+Combined (All 6 Included Runs),STATISTICS,60,56,3,0,1,93.33,95.83,0.0,6.67,1
+Combined (All 6 Included Runs),SQL,60,60,0,0,0,100.0,100.0,0.0,0.0,0
+Combined (All 6 Included Runs),REGRESSION,60,60,0,0,0,100.0,100.0,0.0,0.0,0
+Gemini Hydrogen (Low) - Free Tier,STATISTICS,30,29,0,0,1,96.67,96.67,0.0,3.33,1
+Gemini Hydrogen (Low) - Free Tier,SQL,30,30,0,0,0,100.0,100.0,0.0,0.0,0
+Gemini Hydrogen (Low) - Free Tier,REGRESSION,30,30,0,0,0,100.0,100.0,0.0,0.0,0
+ChatGPT Astra (High) - Paid Supplementary,STATISTICS,30,27,3,0,0,90.0,95.0,0.0,10.0,0
+ChatGPT Astra (High) - Paid Supplementary,SQL,30,30,0,0,0,100.0,100.0,0.0,0.0,0
+ChatGPT Astra (High) - Paid Supplementary,REGRESSION,30,30,0,0,0,100.0,100.0,0.0,0.0,0
+V3 Comparison (EXP-004 & EXP-008),STATISTICS,20,19,1,0,0,95.0,97.5,0.0,5.0,0
+V3 Comparison (EXP-004 & EXP-008),SQL,20,20,0,0,0,100.0,100.0,0.0,0.0,0
+V3 Comparison (EXP-004 & EXP-008),REGRESSION,20,20,0,0,0,100.0,100.0,0.0,0.0,0
+"Free-Tier Eligible Only (EXP-001, 002, 004)",STATISTICS,30,29,0,0,1,96.67,96.67,0.0,3.33,1
+"Free-Tier Eligible Only (EXP-001, 002, 004)",SQL,30,30,0,0,0,100.0,100.0,0.0,0.0,0
+"Free-Tier Eligible Only (EXP-001, 002, 004)",REGRESSION,30,30,0,0,0,100.0,100.0,0.0,0.0,0

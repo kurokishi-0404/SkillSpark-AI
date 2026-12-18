@@ -1,0 +1,73 @@
+flowchart TD
+    %% Color Palette Classes
+    classDef aiProc fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
+    classDef approved fill:#DCFCE7,stroke:#15803D,stroke-width:2px,color:#14532D
+    classDef decision fill:#FEF3C7,stroke:#B45309,stroke-width:2px,color:#78350F
+    classDef human fill:#F3E8FF,stroke:#7E22CE,stroke-width:2px,color:#581C87
+    classDef errCorr fill:#FEE2E2,stroke:#B91C1C,stroke-width:2px,color:#7F1D1D
+    classDef storage fill:#F3F4F6,stroke:#4B5563,stroke-width:2px,color:#1F2937
+
+    subgraph SETUP["BENCHMARK INPUT SETUP (30 Fixed Questions - Separate from Question Generation)"]
+        E_Start(["Start"]):::storage
+        E_Load[/"Load Test_Input.txt (60 Notes + 30 Fixed Qs)"/]:::storage
+        E_Prompt["Select Fixed Master Prompt Version"]:::aiProc
+        E_Ident["Provide Identical Inputs to Both Models"]:::storage
+        E_GT[("Private Ground_Truth.csv (ISOLATED - Evaluation Only)")]:::errCorr
+
+        E_Start --> E_Load --> E_Prompt --> E_Ident
+    end
+
+    subgraph EXEC["CONTROLLED MODEL EXECUTION (No Ground Truth Access)"]
+        E_Fast["Execute Fast AI Model"]:::aiProc
+        E_Reas["Execute Reasoning-Oriented AI Model"]:::aiProc
+        E_Time["Measure Execution Time Independently"]:::aiProc
+        E_Raw[("Preserve Raw Model Responses")]:::storage
+        E_Json{"Valid JSON Formatting?"}:::decision
+        E_JsonErr["Log Schema Error & Retry Parse"]:::errCorr
+
+        E_Ident --> E_Fast
+        E_Ident --> E_Reas
+        E_Fast --> E_Time
+        E_Reas --> E_Time
+        E_Time --> E_Raw --> E_Json
+        E_Json -->|No| E_JsonErr --> E_Raw
+    end
+
+    subgraph EVAL["BLIND EVALUATION & METRICS (Ground_Truth.csv Connected Here Only)"]
+        E_Cmp["Compare Raw Responses vs Ground_Truth.csv"]:::aiProc
+        E_Hum[/"Human Checkpoint 3: Verify Evaluation Verdicts"\]:::human
+        E_Cls["Classify Each Answer (Correct / Partly correct / Wrong / Unverifiable)"]:::aiProc
+        E_Acc["Calculate Strict Raw-Answer Accuracy"]:::aiProc
+        E_Wgt["Calculate Weighted Quality Score"]:::aiProc
+        E_Top["Calculate Topic-Wise Error Rates"]:::aiProc
+        E_Unsup["Calculate Unsupported-Answer Rates"]:::aiProc
+        E_Ref["Evaluate Refusal Behaviour on 6 Unsupported Qs"]:::aiProc
+
+        E_Json -->|Yes| E_Cmp
+        E_GT --> E_Cmp
+        E_Cmp --> E_Hum --> E_Cls
+        E_Cls --> E_Acc --> E_Wgt --> E_Top --> E_Unsup --> E_Ref
+    end
+
+    subgraph SELECT["MODEL COMPARISON, RELIABILITY & RECOMMENDATION"]
+        E_Trade["Compare Speed, Cost, Context Window, Privacy & Integration"]:::aiProc
+        E_Pick{"Select Preferred Model"}:::decision
+        E_Rel["Execute 10 Reliability Runs"]:::aiProc
+        E_Cons[("Record Consistency & Repeated Errors")]:::storage
+        E_Biz["Answer Business Question: Which Topics Produce Most Errors?"]:::aiProc
+        E_Rec[/"Final Model & Workflow Recommendation"/]:::approved
+        E_End(["End"]):::approved
+
+        E_Ref --> E_Trade --> E_Pick
+        E_Pick -->|"Preferred Model Selected"| E_Rel --> E_Cons --> E_Biz --> E_Rec --> E_End
+    end
+
+    subgraph LEGEND["LEGEND"]
+        EL_S(["Start / End"]):::storage
+        EL_IO[/"Input / Output"/]:::storage
+        EL_P["Process / Metric (Blue)"]:::aiProc
+        EL_D{"Decision (Amber)"}:::decision
+        EL_H[/"Human Verification (Purple)"\]:::human
+        EL_DB[("Storage / Isolated Key")]:::storage
+        EL_A[/"Approved Output (Green)"/]:::approved
+    end

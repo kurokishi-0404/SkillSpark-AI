@@ -1,0 +1,5 @@
+Topic,Cohort,Answers,Correct,Partly_Correct,Wrong,Unverifiable,Strict_Accuracy_Pct,Weighted_Quality_Pct,Non_Fully_Correct_Rate_Pct,External_Knowledge_Leakage_Incidents,Mean_Exact_Text_Agreement_Pct,Notes
+STATISTICS,"Gemini 4 Hydrogen Low V3 (Plus Supplementary, 10 Runs)",100,100,0,0,0,100.0,100.0,0.0,0,38.0,"Three-way tie at 100.0% provisional accuracy (0 wrong, 0 leakage); STATISTICS mean exact-text agreement = 38.0%."
+SQL,"Gemini 4 Hydrogen Low V3 (Plus Supplementary, 10 Runs)",100,100,0,0,0,100.0,100.0,0.0,0,34.0,"Three-way tie at 100.0% provisional accuracy (0 wrong, 0 leakage); SQL mean exact-text agreement = 34.0%."
+REGRESSION,"Gemini 4 Hydrogen Low V3 (Plus Supplementary, 10 Runs)",100,100,0,0,0,100.0,100.0,0.0,0,28.0,"Three-way tie at 100.0% provisional accuracy (0 wrong, 0 leakage); REGRESSION mean exact-text agreement = 28.0%."
+ALL_TOPICS,"Gemini 4 Hydrogen Low V3 (Plus Supplementary, 10 Runs)",300,300,0,0,0,100.0,100.0,0.0,0,33.33,"Three-way tie at 100.0% provisional accuracy (0 wrong, 0 leakage); ALL_TOPICS mean exact-text agreement = 33.33%."

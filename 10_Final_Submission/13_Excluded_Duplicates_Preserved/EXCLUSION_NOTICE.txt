@@ -1,0 +1,2 @@
+EXP-003 (duplicate of EXP-002) and EXP-007 (duplicate of EXP-006) are preserved strictly for historical evidence
+and are permanently excluded from all active accuracy metrics via Experiment_Inclusion.csv.
